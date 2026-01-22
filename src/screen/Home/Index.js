@@ -25,8 +25,6 @@ const { width } = Dimensions.get('window');
 const CARD_W = Math.min(300, width * 0.78);
 
 const Index = () => {
-
-    const navigation = useNavigation();
     const [query, setQuery] = useState('');
     const y = useSharedValue(0);
 
