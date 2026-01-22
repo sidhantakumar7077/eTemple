@@ -3,8 +3,6 @@ name: React Native Android CI/CD (Prod)
 on:
   push:
     branches: [main]
-    paths:
-      - 'react-native/**'
 
   workflow_dispatch:
     inputs:
@@ -21,10 +19,6 @@ jobs:
   android:
     name: Android Release Build (Prod Signed)
     runs-on: ubuntu-latest
-
-    defaults:
-      run:
-        working-directory: react-native
 
     env:
       GRADLE_USER_HOME: ~/.gradle
@@ -74,13 +68,13 @@ jobs:
           path: |
             ~/.gradle/caches
             ~/.gradle/wrapper
-          key: android-${{ runner.os }}-gradle-${{ hashFiles('react-native/android/gradle/wrapper/gradle-wrapper.properties') }}
+          key: android-${{ runner.os }}-gradle-${{ hashFiles('android/gradle/wrapper/gradle-wrapper.properties') }}
 
       # -----------------------------
       # Restore prod keystore
       # -----------------------------
       - name: Restore prod keystore
-        working-directory: react-native/android/app
+        working-directory: android/app
         run: |
           echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 --decode > "$MYAPP_UPLOAD_STORE_FILE"
           ls -l "$MYAPP_UPLOAD_STORE_FILE"
@@ -117,6 +111,6 @@ jobs:
         with:
           name: app-release-${{ github.event.inputs.build_type }}
           path: |
-            react-native/android/app/build/outputs/**/*.apk
-            react-native/android/app/build/outputs/**/*.aab
+            android/app/build/outputs/**/*.apk
+            android/app/build/outputs/**/*.aab
           retention-days: 14
